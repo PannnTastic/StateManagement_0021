@@ -14,3 +14,10 @@ class EmailChanged extends FormEvent {
 
   EmailChanged(this.email);
 }
+
+class FormState {
+  final String nama;
+  final String email;
+
+  FormState({required this.nama, required this.email});
+}
