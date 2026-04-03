@@ -24,3 +24,18 @@ class MyApp extends StatelessWidget {
     );
   }
 }
+
+class FormProvider extends ChangeNotifier {
+  String nama = "";
+  String email = "";
+
+  void setNama(String newNama) {
+    nama = newNama;
+    notifyListeners();
+  }
+
+  void setEmail(String newEmail) {
+    email = newEmail;
+    notifyListeners();
+  }
+}
