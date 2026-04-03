@@ -21,3 +21,15 @@ class FormState {
 
   FormState({required this.nama, required this.email});
 }
+
+class FormBloc extends Bloc<FormEvent, FormState> {
+  FormBloc() : super(FormState(nama: '', email: '')) {
+    on<NamaChanged>((event, emit) {
+      emit(FormState(nama: event.nama, email: state.email));
+    });
+    on<EmailChanged>((event, emit) {
+      emit(FormState(nama: state.nama, email: event.email));
+    });
+  }
+}
+
